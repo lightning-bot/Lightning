@@ -91,13 +91,9 @@ async def launch_bot(config: Config) -> None:
 
     if sentry_dsn is not None:
         env = "dev" if config.bot.beta_prefix else "prod"
-        sentry_sdk.init(
-            sentry_dsn,
-            environment=env,
-            release=commit,
-            traces_sample_rate=1.0,
-            integrations=[LoggingIntegration(event_level=logging.ERROR)],
-        )
+        sentry_sdk.init(sentry_dsn, environment=env, release=commit,
+                        traces_sample_rate=1.0,
+                        integrations=[LoggingIntegration(event_level=logging.ERROR)])
 
     kwargs = {'max_messages': config.bot.message_cache_max}
 
