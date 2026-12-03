@@ -444,8 +444,8 @@ class LightningBot(commands.AutoShardedBot):
                               commands.CheckFailure)):
             return
 
-        with sentry_sdk.push_scope() as scope:
-            scope.user = {"id": ctx.author.id, "username": str(ctx.author)}
+        with sentry_sdk.new_scope() as scope:
+            scope.set_user({"id": ctx.author.id, "username": str(ctx.author)})
             scope.set_tag("command", ctx.command.qualified_name)
             scope.set_extra("message content", ctx.message.content)
             log.error(f"An exception occurred with {type(error)}", exc_info=error)

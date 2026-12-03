@@ -57,7 +57,7 @@ class _BaseView(discord.ui.view.BaseView):
         super().stop()
 
     async def on_error(self, interaction, error, item):
-        with sentry_sdk.push_scope() as scope:  # type: ignore
+        with sentry_sdk.new_scope() as scope:
             # lines = traceback.format_exception(type(error), error, error.__traceback__, chain=False)
             # traceback_text = ''.join(lines)
             scope.set_extra("view", self)
@@ -223,7 +223,7 @@ class BasicMenuLikeView(AuthorLockedBaseView, discord.ui.View):
                 await self.message.edit(view=self)
 
     async def on_error(self, interaction, error, item):
-        with sentry_sdk.push_scope() as scope:  # type: ignore
+        with sentry_sdk.new_scope() as scope:
             scope.set_extra("view", self)
             scope.set_extra("item", item)
             scope.set_extra("interaction", interaction)
@@ -398,7 +398,7 @@ class MenuLikeView(discord.ui.View):
                 await self.message.edit(view=self)
 
     async def on_error(self, interaction, error, item):
-        with sentry_sdk.push_scope() as scope:  # type: ignore
+        with sentry_sdk.new_scope() as scope:
             scope.set_extra("view", self)
             scope.set_extra("item", item)
             scope.set_extra("interaction", interaction)
