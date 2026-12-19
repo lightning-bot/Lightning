@@ -750,6 +750,11 @@ class Mod(LightningCog, name="Moderation", required=["Configuration"]):
 
         if len(new_nick) == 0:
             new_nick = "don't hoist"
+        else:
+            # Discord rejects nicknames longer than 32 characters with HTTP
+            # 400 (error code 50035). unidecode can expand a short non-ASCII
+            # display name past that limit.
+            new_nick = new_nick[:32]
 
         if member.display_name != new_nick:
             await member.edit(nick=new_nick, reason=self.format_reason(moderator, None,
