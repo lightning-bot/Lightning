@@ -583,7 +583,8 @@ class AutoMod(LightningCog, required=["Moderation"]):
 
         if record.auto_normalize is True and record.auto_dehoist is False:
             try:
-                await member.edit(nick=unidecode(member.display_name), reason="Auto normalize")
+                normalized = unidecode(member.display_name)[:32] or "don't hoist"
+                await member.edit(nick=normalized, reason="Auto normalize")
             except discord.HTTPException:
                 pass
 
